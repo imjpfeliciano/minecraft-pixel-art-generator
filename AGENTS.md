@@ -290,6 +290,14 @@ What is covered today:
   decoder that would share `nbt.ts`'s assumptions and pass on a malformed file. Covers
   both orientations, the vertical Y-inversion, foundation layers, and the spanning
   `LitematicaBitArray` packing against hand-computed values.
+- **`tags.ts`** — slug and label uniqueness, and that slugs are lowercase and URL-safe
+  (they go unescaped into `/gallery?tag=`).
+- **`creation.ts`** — the request validators: trimming, length limits at the boundary,
+  the three-tag cap, and that tags are matched by slug, not label.
+- **`create-draft.ts`** — the sessionStorage round-trip and the base64 grid encoding,
+  checked against `Buffer` rather than the module's own decoder, including a grid larger
+  than one `String.fromCharCode` chunk. `sessionStorage` is an in-memory stub and
+  `indexedDB` is stubbed out, so the IndexedDB fallback stays E2E territory.
 
 Two things to know before adding to these:
 
